@@ -1,0 +1,298 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17324D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hundehafen"><title>Hundehafen Digital</title><link rel="apple-touch-icon" href="hundehafen_original.jpg"><link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Hundehafen">
+<meta name="mobile-web-app-capable" content="yes">
+
+</head><body>
+<header><button id="logo"><img src="hundehafen_original.jpg"><span><b>HUNDEHAFEN</b><small>DIGITAL</small></span></button><em id="where">Start</em></header><div id="backbar" class="backbar" hidden><button id="backBtn" type="button">← Zurück</button></div><main>
+<section id="home" class="view active"><div class="intro"><p>HUNDEHAFEN DIGITAL</p><h1>Was möchtest du machen?</h1><span>Mobile Verwaltung für Kunden, Betreuung und Finanzen.</span></div><div class="tiles">
+<button class="tile top" data-go="overview"><i>🏠</i><span><b>Übersicht</b><small>Der bisherige Start: Kennzahlen, Hundesuche und letzte Vorgänge</small></span><strong>›</strong></button>
+<button class="tile" data-go="customers"><i>👥</i><span><b>Kunden & Hunde</b><small>Halterübersicht und Hundekarte</small></span><strong>›</strong></button>
+<button class="tile" data-go="new"><i>👤</i><span><b>Neuen Kunden anlegen</b><small>Halter, Hund und erste Betreuung</small></span><strong>›</strong></button>
+<button class="tile" data-go="care"><i>📅</i><span><b>Betreuung</b><small>Aboform, Tage, Preis und Status</small></span><strong>›</strong></button>
+<button class="tile" data-go="items"><i>➕</i><span><b>Einzelposten</b><small>Zusatztag, Gutschrift oder Sonderbetreuung</small></span><strong>›</strong></button>
+<button class="tile" data-go="tax"><i>🧾</i><span><b>Steuerplanung</b><small>Rücklage, Steuerpläne und Zahlungen verwalten</small></span><strong>›</strong></button>
+<button class="tile" data-go="finance"><i>📊</i><span><b>Auswertung / Finanzen</b><small>Einnahmen und Auswertungen</small></span><strong>›</strong></button>
+<button class="tile" data-go="settings"><i>⚙️</i><span><b>Einstellungen</b><small>Preise und Steuerplanung</small></span><strong>›</strong></button>
+<button class="tile future" data-go="calendar"><i>🗓️</i><span><b>Kalender</b><small>Für später vorbereitet</small></span><strong>›</strong></button></div></section>
+
+<section id="overview" class="view"><div class="hero"><p>HUNDEHAFEN DIGITAL</p><h1>Übersicht</h1><span>Die zentrale Übersicht für Betreuung, Kunden und Finanzen</span></div><div class="metrics"><article><small>Aktive Halter</small><b id="ovOwners">0</b></article><article><small>Aktive Hunde</small><b id="ovDogs">0</b></article><article><small>Monatliche Abos</small><b id="ovMonthly">0,00 €</b></article><article><small id="ovReserveLabel">Jahresrücklage · 30 %</small><b id="ovReserve">0,00 €</b></article></div><h2>Direkt zur Hundekarte</h2>
+<div class="box dog-select-box">
+  <label>Hund auswählen
+    <select id="dogDropdown">
+      <option value="">Bitte Hund auswählen</option>
+      <option value="Bella">Bella · Mara Beispiel</option>
+      <option value="Milo">Milo · Jonas Muster</option>
+    </select>
+  </label>
+  <button id="openDogBtn" type="button" class="primary secondary-action">🐶 Hundekarte öffnen</button>
+</div><h2>Schnellzugriff</h2><div class="quick"><button data-go="items">➕ Einzelposten erfassen</button><button data-go="new">👤 Neuen Halter anlegen</button><button data-go="customers">👥 Halterübersicht öffnen</button></div><h2>Arbeitsübersicht</h2><div class="box"><b>🕘 Letzte Einzelposten</b><div id="overviewRecent"></div></div></section>
+
+<section id="customers" class="view">
+<div class="hero"><p>HUNDEHAFEN DIGITAL</p><h1>Kunden & Hunde</h1><span>Alle Kunden und Hunde durchsuchen und bearbeiten</span></div>
+<div class="box customer-search-box">
+  <label>Kunde oder Hund suchen
+    <input id="customerSearch" type="search" placeholder="Name, Hund, Telefon oder E-Mail …">
+  </label>
+</div>
+<div id="customerCards" class="cards"></div>
+</section>
+
+<section id="customerDetail" class="view">
+<div class="hero"><p>HUNDEHAFEN DIGITAL</p><h1 id="customerDetailTitle">Kunde</h1><span>Kundendaten und Betreuung verwalten</span></div>
+<div class="box form">
+  <h2>Kundendaten</h2>
+  <label>Vorname<input id="editFirst"></label>
+  <label>Nachname<input id="editLast"></label>
+  <label>Telefon<input id="editPhone"></label>
+  <label>E-Mail<input id="editMail" type="email"></label>
+  <label>Adresse<input id="editAddress"></label>
+  <button id="saveCustomerBtn" type="button" class="primary">Kundendaten speichern</button>
+</div>
+<div class="box form">
+  <h2>Hund</h2>
+  <label>Name<input id="editDog"></label>
+  <small class="field-help">Weitere Hundeinformationen werden in der mobilen Version bewusst nicht geführt.</small>
+</div>
+<div class="box" id="customerCareSummary"></div>
+<div class="quick detail-actions">
+  <button id="detailCareBtn" type="button">📅 <b>Betreuung bearbeiten</b></button>
+  <button id="detailItemBtn" type="button">➕ <b>Einzelposten erfassen</b></button>
+</div>
+<div class="danger-zone"><button id="deleteOwnerBtn" type="button" class="delete-owner-btn">🗑️ Halter vollständig löschen</button><small>Löscht den Halter, alle zugehörigen Hunde, Betreuungen und Einzelposten.</small></div>
+
+<details class="box settings-details add-dog-details">
+  <summary>🐶 Weiteren Hund hinzufügen</summary>
+  <div class="form settings-inner">
+    <label>Name
+      <input id="addDogName" placeholder="Name des Hundes">
+    </label>
+    <label>Aboform
+      <select id="addDogAbo"></select>
+    </label>
+    <label>Monatspreis
+      <input id="addDogPrice" type="number" min="0" step="0.01">
+      <small class="field-help">Kann bei einer Sondervereinbarung händisch geändert werden.</small>
+    </label>
+    <div class="days">
+      <label><input class="add-dog-day" type="checkbox" value="Mo">Mo</label>
+      <label><input class="add-dog-day" type="checkbox" value="Di">Di</label>
+      <label><input class="add-dog-day" type="checkbox" value="Mi">Mi</label>
+      <label><input class="add-dog-day" type="checkbox" value="Do">Do</label>
+      <label><input class="add-dog-day" type="checkbox" value="Fr">Fr</label>
+    </div>
+    <button id="addDogBtn" type="button" class="primary">Hund mit Betreuung speichern</button>
+  </div>
+</details>
+</section>
+
+<section id="new" class="view"><div class="hero"><p>HUNDEHAFEN DIGITAL</p><h1>Neuen Kunden anlegen</h1><span>Halter, Hund und erste Betreuung gemeinsam anlegen</span></div><form id="newForm" class="box form"><h2>Halter</h2><label>Vorname<input name="first" required></label><label>Nachname<input name="last" required></label><label>Telefon<input name="phone"></label><label>E-Mail<input name="mail" type="email"></label><label>Adresse<input name="address"></label><h2>Hund</h2><label>Name<input name="dog" required></label><h2>Erste Betreuung</h2>
+<label>Aboform
+  <select id="newAbo" name="abo">
+    <option value="200">1-Tage-Abo · 200,00 €</option>
+    <option value="320">2-Tage-Abo · 320,00 €</option>
+    <option value="420">3-Tage-Abo · 420,00 €</option>
+    <option value="520">4-Tage-Abo · 520,00 €</option>
+  </select>
+</label>
+<label>Monatspreis
+  <input id="newPrice" name="price" type="number" min="0" step="0.01" value="200">
+  <small class="field-help">Kann bei einer Sondervereinbarung händisch geändert werden.</small>
+</label>
+<div class="days"><label><input type="checkbox" name="newDay" value="Mo">Mo</label><label><input type="checkbox" name="newDay" value="Di">Di</label><label><input type="checkbox" name="newDay" value="Mi">Mi</label><label><input type="checkbox" name="newDay" value="Do">Do</label><label><input type="checkbox" name="newDay" value="Fr">Fr</label></div><button class="primary">Speichern</button></form></section>
+
+<section id="care" class="view"><div class="hero"><p>HUNDEHAFEN DIGITAL</p><h1>Betreuung</h1><span>Aboform, Betreuungstage, Preis und Status zentral verwalten</span></div><div class="box form"><label>Hund auswählen<select id="careDog"></select></label></div><div class="metrics three"><article><small>Aktuelles Abo</small><b id="careSummaryAbo">–</b></article><article><small>Monatspreis</small><b id="careSummaryPrice">–</b></article><article><small>Betreuungstage</small><b id="careSummaryDays">–</b></article></div><div class="box form"><h2>Betreuung bearbeiten</h2>
+<label>Aboform
+  <select id="careAbo">
+    <option value="200">1-Tage-Abo · 200,00 €</option>
+    <option value="320">2-Tage-Abo · 320,00 €</option>
+    <option value="420" selected>3-Tage-Abo · 420,00 €</option>
+    <option value="520">4-Tage-Abo · 520,00 €</option>
+  </select>
+</label>
+<div class="days"><label><input class="care-day" type="checkbox" value="Mo">Mo</label><label><input class="care-day" type="checkbox" value="Di">Di</label><label><input class="care-day" type="checkbox" value="Mi">Mi</label><label><input class="care-day" type="checkbox" value="Do">Do</label><label><input class="care-day" type="checkbox" value="Fr">Fr</label></div>
+<label>Monatspreis
+  <input id="carePrice" type="number" min="0" step="0.01" value="420.00">
+  <small class="field-help">Wird beim Abo-Wechsel vorgeschlagen und kann für Sondervereinbarungen jederzeit händisch geändert werden.</small>
+</label>
+<label>Status<select id="careStatus"><option>Aktiv</option><option>Pausiert</option><option>Beendet</option></select></label>
+<button id="saveCareBtn" type="button" class="primary">Änderungen speichern</button></div></section>
+
+<section id="items" class="view"><div class="hero"><p>HUNDEHAFEN DIGITAL</p><h1>Einzelposten</h1><span>Zusatztag, Gutschrift oder Sonderbetreuung erfassen</span></div>
+<form id="itemForm" class="box form">
+<label>Hund<select id="itemDog" name="dogId"></select></label>
+<label>Datum<input id="itemDate" name="date" type="date"></label>
+<label>Art<select id="itemType" name="type"><option>Zusatztag</option><option>Gutschrift</option><option>Sonderbetreuung</option><option>Halber Tag</option></select></label>
+<label>Betrag<input id="itemAmount" name="amount" type="number" step="0.01" value="50"></label>
+<label>Bemerkung<input id="itemRemark" name="remark" placeholder="Optional, z. B. Freitag zusätzlich"></label>
+<button class="primary">Einzelposten speichern</button></form>
+<h2>Letzte Einzelposten</h2><div id="itemHistory" class="box"></div>
+</section>
+
+<section id="tax" class="view">
+<div class="hero"><p>HUNDEHAFEN DIGITAL</p><h1>Steuerplanung</h1><span>Rücklagenquote, wiederkehrende Steuern und Einzelzahlungen verwalten</span></div>
+
+<div class="box form">
+  <h2>Steuerquote</h2>
+  <label>Rücklage in Prozent
+    <input id="taxRate" type="number" min="0" max="100" step="1" value="30">
+  </label>
+  <button id="saveTaxRate" type="button" class="primary">Steuerquote speichern</button>
+</div>
+
+<details class="box tax-details">
+  <summary>➕ Wiederkehrende Steuerzahlung anlegen</summary>
+  <div class="form tax-form">
+    <label>Steuerart
+      <select id="recTaxType">
+        <option>Einkommensteuer</option>
+        <option>Gewerbesteuer</option>
+        <option>Umsatzsteuer</option>
+        <option>Sonstige</option>
+      </select>
+    </label>
+    <label>Rhythmus
+      <select id="recRhythm">
+        <option>Monatlich</option>
+        <option>Vierteljährlich</option>
+        <option>Jährlich</option>
+      </select>
+    </label>
+    <label>Betrag je Fälligkeit
+      <input id="recAmount" type="number" min="0" step="25" value="0">
+    </label>
+    <label>Erste Fälligkeit
+      <input id="recFirstDue" type="date">
+    </label>
+    <label>Bemerkung
+      <input id="recRemark" placeholder="Optional">
+    </label>
+    <button id="addRecurringTax" type="button" class="primary">Steuerplan anlegen</button>
+  </div>
+</details>
+
+<h2>Angelegte Steuerzahlungen</h2>
+<div id="recurringTaxList" class="cards tax-list"></div><h2>Einzelzahlung anlegen</h2>
+<div class="box form">
+  <label>Art
+    <select id="singleKind">
+      <option>Nachzahlung</option>
+      <option>Erstattung</option>
+      <option>Säumniszuschlag</option>
+      <option>Sondervorauszahlung</option>
+      <option>Sonstige</option>
+    </select>
+  </label>
+  <label>Steuerart
+    <select id="singleTaxType">
+      <option>Einkommensteuer</option>
+      <option>Gewerbesteuer</option>
+      <option>Umsatzsteuer</option>
+      <option>Sonstige</option>
+    </select>
+  </label>
+  <label>Betrag
+    <input id="singleTaxAmount" type="number" min="0" step="25" value="0">
+  </label>
+  <label>Fälligkeit
+    <input id="singleTaxDue" type="date">
+  </label>
+  <label class="paid-check"><input id="singlePaid" type="checkbox"> Bereits bezahlt</label>
+  <label>Bemerkung
+    <input id="singleTaxRemark" placeholder="Optional">
+  </label>
+  <button id="addSingleTax" type="button" class="primary">Einzelzahlung speichern</button>
+</div>
+
+<h2>Alle Einzelzahlungen</h2>
+<div id="singleTaxList" class="cards tax-list"></div></section>
+
+<section id="finance" class="view">
+<div class="hero"><p>HUNDEHAFEN DIGITAL</p><h1>Auswertung / Finanzen</h1><span>Einnahmen, Rücklagen und Steuerplanung im Blick behalten</span></div>
+<div class="box form year-box"><label>Jahr<select id="financeYear"><option>2026</option><option>2025</option><option>2024</option></select></label></div>
+<h2>Jahresübersicht</h2>
+<div class="metrics finance-metrics">
+  <article><small>Aktive Halter</small><b id="finOwners">0</b></article>
+  <article><small>Aktive Hunde</small><b id="finDogs">0</b></article>
+  <article><small>Monatliche Aboeinnahmen</small><b id="finMonthly">0,00 €</b></article>
+  <article><small>Abo-Jahreseinnahmen</small><b id="finAnnualAbo">0,00 €</b></article>
+  <article><small>Einzelposten Jahr</small><b id="finItems">0,00 €</b></article>
+  <article><small>Erwartete Jahreseinnahmen</small><b id="finExpected">0,00 €</b></article>
+</div>
+<h2>Steuer / Rücklage</h2>
+<div class="metrics finance-metrics">
+  <article><small id="finReserveLabel">Rücklage Soll · 30 %</small><b id="finReserve">0,00 €</b></article>
+  <article><small>Eingetragene Steuern</small><b id="finTaxes">0,00 €</b></article>
+  <article><small>Verbleibende Rücklage</small><b id="finRemain">0,00 €</b></article>
+  <article><small>Davon gezahlt</small><b id="finPaid">0,00 €</b></article>
+  <article><small>Noch offene Steuerposten</small><b id="finOpen">0,00 €</b></article>
+</div>
+<h2>Umsatz pro Tag</h2><div id="turnoverList" class="box turnover-list"></div>
+<h2>Export</h2><div class="export-actions"><button id="excelExportBtn" type="button" class="primary">📗 Export nach Excel</button><button id="pdfExportBtn" type="button" class="primary export-secondary">📄 Export als PDF</button></div>
+</section>
+
+<section id="settings" class="view">
+<div class="hero"><p>HUNDEHAFEN DIGITAL</p><h1>Einstellungen</h1><span>Standardpreise zentral verwalten</span></div>
+
+<div class="box form">
+  <h2>Standardpreise</h2>
+  <label>1-Tage-Abo
+    <input id="price1" type="number" min="0" step="0.01" value="200.00">
+  </label>
+  <label>2-Tage-Abo
+    <input id="price2" type="number" min="0" step="0.01" value="320.00">
+  </label>
+  <label>3-Tage-Abo
+    <input id="price3" type="number" min="0" step="0.01" value="420.00">
+  </label>
+  <label>4-Tage-Abo
+    <input id="price4" type="number" min="0" step="0.01" value="520.00">
+  </label>
+  <label>Zusätzlicher Betreuungstag
+    <input id="priceExtra" type="number" min="0" step="0.01" value="50.00">
+  </label>
+  <button id="savePricesBtn" type="button" class="primary">Preise speichern</button>
+</div>
+
+<details class="box settings-details">
+  <summary>📈 Preise gesammelt anpassen</summary>
+  <div class="form settings-inner">
+    <p class="settings-hint">Damit können mehrere Preise gemeinsam prozentual erhöht oder gesenkt werden.</p>
+    <label>Preisänderung in Prozent
+      <input id="bulkPercent" type="number" min="-100" max="500" step="0.5" value="0">
+    </label>
+    <label>Neue Beträge runden auf
+      <select id="bulkRound">
+        <option>Cent</option>
+        <option>0,50 €</option>
+        <option>1,00 €</option>
+        <option>5,00 €</option>
+      </select>
+    </label>
+    <label class="paid-check"><input id="bulkStandards" type="checkbox" checked> Alle Standardpreise anpassen</label>
+    <label class="paid-check"><input id="bulkExisting" type="checkbox"> Bestehende Kunden-Abos ebenfalls anpassen</label>
+    <small class="field-help">Bestehende Kunden bleiben standardmäßig unverändert. Nur aktivieren, wenn laufende Abos ausdrücklich mitgeändert werden sollen.</small>
+    <button id="previewBulkBtn" type="button" class="primary">Änderung berechnen</button>
+  </div>
+</details>
+
+<div id="bulkPreview" class="box preview-box" hidden>
+  <h2>Vorschau</h2>
+  <div id="bulkPreviewRows"></div>
+  <button id="applyBulkBtn" type="button" class="primary">Preisänderung übernehmen</button>
+</div>
+
+
+<h2>Datensicherung</h2>
+<div class="box form">
+  <p class="settings-hint">Die Daten werden lokal auf diesem Gerät gespeichert. Mit einer Sicherung kannst du sie zusätzlich als Datei aufbewahren.</p>
+  <button id="backupExportBtn" type="button" class="primary">💾 Datensicherung exportieren</button>
+  <label class="import-label">📂 Datensicherung importieren<input id="backupImportInput" type="file" accept=".json,application/json"></label>
+</div>
+</section>
+
+<section id="calendar" class="view"><div class="hero"><p>HUNDEHAFEN DIGITAL</p><h1>Kalender</h1><span>Für die spätere Ausbaustufe reserviert</span></div><div class="box empty"><i>🗓️</i><b>Kalender kommt später</b><p>Die Navigation ist bereits vorbereitet.</p></div></section>
+</main><div id="toast"></div><script src="app.js"></script></body></html>
